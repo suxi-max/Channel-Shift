@@ -1,0 +1,15 @@
+# -*- coding: utf-8 -*-
+# @Time : 2025/1/24 11:15
+# @Author : YuanHao
+# Function: For channel shift
+import torch
+
+# tensor: [batch, channel, height, width] Tensor for shift
+# shift_stride: shift stride, can be int or float
+
+def channel_shift(tensor, shift_stride):
+    batch, channel, height, width = tensor.shape
+    if isinstance(shift_stride, float):
+        shift_stride = int(channel * shift_stride)
+    tensor = torch.cat([tensor[:, shift_stride:, :, :], tensor[:, :shift_stride, :, :]], dim=1)
+    return tensor
